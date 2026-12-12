@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 export function Card({ title, children, className = '' }) {
   return (
-    <section className={`rounded-lg border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
+    <section className={`rounded-lg border border-slate-200 bg-white/95 p-5 shadow-md backdrop-blur-sm ${className}`}>
       {title && <h2 className="mb-3 text-lg font-semibold text-brand">{title}</h2>}
       {children}
     </section>
