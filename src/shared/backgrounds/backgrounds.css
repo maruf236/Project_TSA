@@ -1,0 +1,38 @@
+/* RIDEVAI page backgrounds. Pure CSS animation (no timers), switched off for people who ask for less motion. */
+.pb-root { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; --px: 0; --py: 0; animation: pb-fade 0.8s ease both; }
+.pb-layer { position: absolute; inset: -3%; transform: translate3d(calc(var(--px) * var(--d) * -1px), calc(var(--py) * var(--d) * -0.6px), 0); transition: transform 0.35s ease-out; }
+.pb-layer > svg { display: block; width: 100%; height: 100%; }
+
+.pb-drift, .pb-float, .pb-float-slow, .pb-bob, .pb-pulse, .pb-wave, .pb-twinkle { transform-box: fill-box; transform-origin: center; }
+.pb-drift { animation: pb-drift 40s ease-in-out infinite alternate; }
+.pb-float { animation: pb-float 6s ease-in-out infinite; }
+.pb-float-slow { animation: pb-float 14s ease-in-out infinite; }
+.pb-bob { animation: pb-bob 0.9s ease-in-out infinite; }
+.pb-pulse { animation: pb-pulse 2.8s ease-out infinite; }
+.pb-twinkle { animation: pb-twinkle 3.6s ease-in-out infinite; }
+.pb-wave { transform-origin: left center; animation: pb-wave 2.6s ease-in-out infinite; }
+.pb-spin { transform-box: fill-box; transform-origin: center; animation: pb-spin 0.7s linear infinite; }
+.pb-ride { animation: pb-ride 26s linear infinite; }
+.pb-ride-slow { animation: pb-ride 38s linear infinite; }
+.pb-dash { animation: pb-dash 1.6s linear infinite; }
+.pb-road { animation: pb-dash 1.1s linear infinite; }
+.pb-comet { animation: pb-comet 7s ease-in-out infinite; }
+
+@keyframes pb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pb-drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
+@keyframes pb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes pb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes pb-pulse { 0% { transform: scale(0.5); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes pb-twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.95; } }
+@keyframes pb-wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-5deg) scaleX(0.9); } }
+@keyframes pb-spin { to { transform: rotate(360deg); } }
+@keyframes pb-ride { from { transform: translateX(-340px); } to { transform: translateX(1560px); } }
+@keyframes pb-dash { to { stroke-dashoffset: var(--dash, -22); } }
+@keyframes pb-comet { from { stroke-dashoffset: 70; } to { stroke-dashoffset: -1000; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-root, .pb-root * { animation: none !important; transition: none !important; }
+  .pb-ride, .pb-ride-slow { transform: translateX(820px); }
+  .pb-comet { stroke-dashoffset: -420; }
+}
+@media print { .pb-root { display: none; } }
