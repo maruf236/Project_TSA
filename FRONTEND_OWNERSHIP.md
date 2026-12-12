@@ -8,3 +8,7 @@
 Docs: each person owns the file in `docs/` that carries their name.
 Rule: edit only your own folder. Need a change elsewhere? Ask the owner.
 Commit order: Sarwar first (the scaffold), then Tamim and Ali; each Pull Request only contains that person's files.
+
+## Folder rule (important)
+Vite only builds `src/` at the project root. Put ALL frontend code in `src/` (never in a separate `frontend/` folder).
+Sarwar also owns `src/features/admin/**`, `deploy/` and `.env.production.example`.

@@ -5,3 +5,7 @@ __pycache__/
 .pytest_cache/
 node_modules/
 dist/
+.env.production
+instance/
+.DS_Store
+venv/

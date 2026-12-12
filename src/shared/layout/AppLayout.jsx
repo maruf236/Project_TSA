@@ -5,7 +5,7 @@ import { Button } from '../ui/Button.jsx'
 
 // nav item: { to, label, visible?: (user) => boolean }. Each teammate supplies their own items.
 export default function AppLayout({ nav = [] }) {
-  const { user, logout } = useAuth()
+  const { user, logout, suspended } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [open, setOpen] = useState(false)
@@ -23,7 +23,7 @@ export default function AppLayout({ nav = [] }) {
           </button>
           <nav id="main-nav" aria-label="Main" className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-1 md:flex md:w-auto md:flex-row md:items-center`}>
             {!user && <NavLink to="/" end className={link}>Home</NavLink>}
-            {items.map((n) => <NavLink key={n.to} to={n.to} className={link}>{n.label}</NavLink>)}
+            {items.map((n) => <NavLink key={n.to} to={n.to} className={link}>{n.label}{n.Badge && <n.Badge />}</NavLink>)}
             {user && (
               <div className="mt-2 flex items-center gap-2 md:ml-3 md:mt-0">
                 <span className="text-xs text-white/80">{user.fullName}</span>
@@ -34,6 +34,12 @@ export default function AppLayout({ nav = [] }) {
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+        {suspended && (
+          <div role="alert" className="mb-4 rounded-md border-l-4 border-red-600 bg-red-50 p-3 text-sm text-red-900">
+            <p className="font-semibold">Your account is suspended.</p>
+            <p>You cannot use RIDEVAI until the suspension ends. Contact the administrator if you think this is a mistake.</p>
+          </div>
+        )}
         <Outlet />
       </main>
       <footer className="border-t border-slate-200 py-4 text-center text-xs text-slate-600">

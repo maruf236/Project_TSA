@@ -9,9 +9,10 @@ import { mapRoutes, mapNav } from './features/map/routes.jsx'               // A
 import { paymentRoutes, paymentNav } from './features/payments/routes.jsx'  // Sarwar
 import { tripRoutes, tripNav } from './features/trips/routes.jsx'            // Sarwar
 import { complaintRoutes, complaintNav } from './features/complaints/routes.jsx'  // Sarwar
+import { adminRoutes, adminNav } from './features/admin/routes.jsx'                // Sarwar
 
-const routes = [...authRoutes, ...mapRoutes, ...paymentRoutes, ...tripRoutes, ...complaintRoutes]
-const nav = [...authNav, ...mapNav, ...paymentNav, ...tripNav, ...complaintNav]
+const routes = [...authRoutes, ...mapRoutes, ...paymentRoutes, ...tripRoutes, ...complaintRoutes, ...adminRoutes]
+const nav = [...authNav, ...mapNav, ...paymentNav, ...tripNav, ...complaintNav, ...adminNav]
 
 export default function App() {
   return (
